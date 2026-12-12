@@ -29,7 +29,25 @@ The [plaza skill](skills/mesh-video-plaza/SKILL.md) describes one anonymous HTTP
 curl --fail --silent --show-error https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/api/orders
 ```
 
-To install manually, copy the entire `skills/mesh-video-plaza` folder to the skill directory for your host. For a project, Codex reads `.agents/skills/` and Claude Code reads `.claude/skills/`. Hermes supports a local `~/.hermes/skills/` directory. In Mesh DSH, import the single `SKILL.md` in the personal agent's extension settings. A host without a working HTTP tool can still point you to the website. These are manual installation paths; official directory listings and end-to-end tests inside each external host are separate.
+**Codex.** Add the public repository as a marketplace and install its read-only skill. Start a new Codex session to use it.
+
+```sh
+codex plugin marketplace add SongXihao-Alan/mesh-dsh
+codex plugin add mesh-video-plaza@mesh-dsh-tools
+```
+
+**DeepSeek Harness and Hermes.** Both read the same [public SKILL.md](https://raw.githubusercontent.com/SongXihao-Alan/mesh-dsh/main/skills/mesh-video-plaza/SKILL.md). Download it into the project-specific directory for DSH, or the skills directory of the Hermes profile you want to use. On macOS or Linux, set one destination and run the two download commands.
+
+```sh
+dest=".dsh/skills/mesh-video-plaza"                   # DeepSeek Harness, in your project
+# dest="${HERMES_HOME:-$HOME/.hermes}/skills/mesh-video-plaza"  # Hermes
+mkdir -p "$dest"
+curl --fail --show-error --location https://raw.githubusercontent.com/SongXihao-Alan/mesh-dsh/main/skills/mesh-video-plaza/SKILL.md --output "$dest/SKILL.md"
+```
+
+The DeepSeek filesystem provider and the Hermes skill loader both discovered the downloaded file in clean profiles. In the Mesh DSH desktop app, import the same file in the personal agent’s extension settings. An agent with HTTP access can read the job feed; a host without HTTP access can open the public plaza for the user.
+
+For the OpenAI Plugins dashboard, run `python3 tools/package_openai_plugin.py` and select `release/mesh-video-plaza-openai.zip`. This archive contains one skill, the OpenAI manifest, the app icon and license notices. The Codex repository marketplace is a community installation path. OpenAI manages review and publication in its universal directory.
 
 **Claude Code community marketplace.** Add the project's public catalog and install its skill:
 

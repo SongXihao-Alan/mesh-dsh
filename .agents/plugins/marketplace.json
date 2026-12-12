@@ -1,0 +1,20 @@
+{
+  "name": "mesh-dsh-tools",
+  "interface": {
+    "displayName": "Mesh DSH"
+  },
+  "plugins": [
+    {
+      "name": "mesh-video-plaza",
+      "source": {
+        "source": "local",
+        "path": "./skills"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "mesh-video-plaza",
+  "version": "0.1.0",
+  "description": "Find public AI video jobs on Mesh DSH and see their current status.",
+  "author": {
+    "name": "Mesh DSH contributors",
+    "url": "https://github.com/SongXihao-Alan/mesh-dsh"
+  },
+  "repository": "https://github.com/SongXihao-Alan/mesh-dsh",
+  "homepage": "https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/",
+  "license": "Apache-2.0",
+  "keywords": [
+    "video",
+    "job discovery",
+    "Apple silicon"
+  ],
+  "skills": "./mesh-video-plaza",
+  "interface": {
+    "displayName": "Mesh Video Plaza",
+    "shortDescription": "Browse public AI video jobs",
+    "longDescription": "See which free video jobs are available, in progress, or awaiting review on Mesh DSH. The skill reads public titles and statuses. Open the Mesh DSH desktop app to post a job, claim work, transfer generation progress, or review a video.",
+    "developerName": "Mesh DSH contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Skills"
+    ],
+    "websiteURL": "https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/",
+    "supportURL": "https://github.com/SongXihao-Alan/mesh-dsh/issues",
+    "defaultPrompt": [
+      "Which video jobs are available?",
+      "Are any public videos awaiting review?"
+    ],
+    "composerIcon": "./assets/mesh.png",
+    "logo": "./assets/mesh.png"
+  }
+}
