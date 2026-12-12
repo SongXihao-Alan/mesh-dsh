@@ -1,0 +1,14 @@
+{
+  "name": "mesh-dsh-tools",
+  "metadata": {"description": "Mesh DSH public video job discovery tools."},
+  "owner": {"name": "Mesh DSH contributors"},
+  "plugins": [
+    {
+      "name": "mesh-video-plaza",
+      "source": "./skills/mesh-video-plaza",
+      "version": "0.1.0",
+      "description": "Read public AI video orders on Mesh DSH and open the desktop plaza.",
+      "license": "Apache-2.0"
+    }
+  ]
+}

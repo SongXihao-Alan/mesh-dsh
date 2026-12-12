@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/brand.png"><title>Mesh DSH · 文件</title>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="/app.css"><script src="/appearance.js" defer></script></head>
+<body class="files-page"><div class="layout"><aside class="files-sidebar"><a href="/" style="color:inherit;text-decoration:none" class="wordmark"><span class="brand-mark" aria-hidden="true"></span>返回工作台</a><section><div class="sidehead"><h3>我的设备</h3><button id="showPair" aria-label="添加设备">＋</button></div><div id="devices"></div></section><footer><small>这台电脑</small><div id="self"></div><details class="details"><summary>本机设置</summary><p class="mono" id="ownID"></p><button id="quit">退出应用</button></details></footer></aside>
+<main><header><h1>文件收发</h1><p class="caption" id="subtitle">正在读取本机收发记录…</p></header>
+<section id="pair" class="panel" hidden><div class="bar"><h2>添加设备</h2><button id="hidePair" class="quiet">收起</button></div><p class="muted">配对后共享此 Agent 的会话、记忆与任务历史，并自动接收文件。你可以在设置中单独授权对方使用这台设备执行任务。</p>
+<label><input id="intro" type="checkbox" checked>允许同一空间的已配对设备相互介绍</label><div class="paircols"><div><h3>邀请另一台电脑</h3><button id="create" class="primary">生成邀请</button><details><summary>指定可达地址（可选）</summary><input id="address" placeholder="IP:端口" aria-label="可达地址"></details><div id="invbox" hidden><textarea id="invite" readonly aria-label="本机邀请"></textarea><button id="copy">复制邀请</button></div></div>
+<div><h3>使用收到的邀请</h3><textarea id="card" placeholder="粘贴另一台电脑的邀请" aria-label="收到的邀请"></textarea><button id="join">申请加入</button></div></div><p id="joining" class="muted"></p><div id="pending" class="notice" hidden><p id="pendingName"></p><p class="mono" id="compare"></p><label><input type="checkbox" id="allowJobs">允许对方使用本机模型和已授权工具</label><button id="approve" class="primary">确认是我的设备</button></div><button id="cancel" hidden>取消配对请求</button></section>
+<section id="drop" class="drop" hidden><div><h2 id="target"></h2><p class="muted">拖入文件即可发送 · 单个文件上限 256 MiB</p></div><button id="choose" class="primary">选择文件</button><input type="file" id="picker" multiple hidden></section>
+<p id="status" role="status" aria-live="polite"></p>
+<section class="transfers"><div class="tabs"><button id="inTab" class="on">收件箱</button><button id="outTab">发件箱</button></div><div id="items"></div></section>
+<details class="details" id="peerDetails" hidden><summary>设备授权</summary><p id="peerID" class="mono"></p><button id="remove">移除这台设备</button></details>
+</main></div><script>
+const $=id=>document.getElementById(id);
+let token=location.hash.slice(1)||sessionStorage.getItem('mesh-token')||'';
+if(location.hash){sessionStorage.setItem('mesh-token',token);history.replaceState(null,'',location.pathname)}
+let state,selected='',tab='in',pairOpen=false,first=true,stopped=false,refreshing=false;
+function note(s){$('status').textContent=s}
+async function api(path,options={}){const res=await fetch(path,{...options,headers:{'X-Mesh-Token':token,...options.headers}});if(!res.ok)throw Error((await res.text()).trim());return res}
+const act=(op,obj={})=>api('/action?op='+op,{method:'POST',body:JSON.stringify(obj)});
+function handle(fn){return async(...args)=>{try{await fn(...args)}catch(e){note(e.message)}}}
+function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
+const short=id=>id.slice(0,8)+' · '+id.slice(-8);
+function size(n){return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(1)+' MiB'}
+function select(id){selected=id;render()}
+function render(){
+ const peers=state.Peers;const p=peers.find(p=>p.ID===selected)||peers[0];selected=p?.ID||'';
+ if(first){pairOpen=!p;first=false}
+ $('self').textContent=state.Local.Name;$('ownID').textContent=state.Local.ID;
+ $('subtitle').textContent=p?'与 '+p.Name+' 的文件往来':'配对你的另一台电脑，开始互发文件。';
+ $('devices').replaceChildren(...peers.map(d=>{const b=el('button',d.Name,'device'+(d.ID===selected?' selected':''));b.onclick=()=>select(d.ID);return b}));
+ $('pair').hidden=!(pairOpen||state.Pending||state.Joining);$('drop').hidden=!p;$('peerDetails').hidden=!p;
+ $('target').textContent=p?'发送到 '+p.Name:'';$('peerID').textContent=p?p.ID:'';
+ $('invbox').hidden=!state.Invite;if($('invite').value!==state.Invite)$('invite').value=state.Invite;
+ $('joining').textContent=state.Joining;$('pending').hidden=!state.Pending;
+ $('cancel').hidden=!(state.Invite||state.Joining||state.Pending);
+ if(state.Pending){$('pendingName').textContent=state.Pending.Name+' 请求配对，请核对它的本机指纹。';$('compare').textContent=short(state.Pending.ID)}
+ $('inTab').classList.toggle('on',tab==='in');$('outTab').classList.toggle('on',tab==='out');
+ const entries=(tab==='in'?state.In:state.Out).filter(m=>p?m.Peer===selected:true);
+ const rows=entries.map(m=>{
+  const row=el('div','','entry');row.append(el('span',tab==='in'?'↓':'↑','filemark'));const body=el('div','');body.append(el('strong',m.Name),el('small',size(m.Size)+' · '+new Date(m.At).toLocaleString()));row.append(body);
+  const tail=el('div','','tail');if(tab==='in'&&m.Released){tail.textContent='本机副本已清理'}else if(tab==='in'){const b=el('button','另存为');b.onclick=handle(async()=>{const r=await api('/file?peer='+m.Peer+'&id='+m.ID);const url=URL.createObjectURL(await r.blob());const link=el('a','');link.href=url;link.download=m.Name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)});const del=el('button','清理');del.onclick=handle(async()=>{if(confirm('清理这个文件的本机收件副本？'))await action('discard',{Peer:m.Peer,ID:m.ID})});tail.append(b,del)}
+  else{tail.textContent=m.Receipt?'已送达':state.Active[m.ID]?'传输中':m.Awaiting?'等待送达回执':!peers.some(p=>p.ID===m.Peer)?'设备已移除':state.Notes[m.Peer]&&state.Notes[m.Peer]!=='已连接'?state.Notes[m.Peer]:'待发送'}row.append(tail);return row});
+ $('items').replaceChildren(...(rows.length?rows:[el('p',tab==='in'?'暂无收到的文件':'暂无待发或已发文件','blank')]))
+}
+async function refresh(){if(refreshing||stopped)return;refreshing=true;try{state=await(await api('/state')).json();render()}finally{refreshing=false}}
+async function action(op,data){await act(op,data);await refresh()}
+$('showPair').onclick=()=>{pairOpen=true;render();$('pair').scrollIntoView({block:'nearest'})};$('hidePair').onclick=()=>{pairOpen=false;render()};
+$('create').onclick=handle(()=>action('invite',{Address:$('address').value.trim(),Introduce:$('intro').checked}));
+$('copy').onclick=handle(async()=>{try{await navigator.clipboard.writeText($('invite').value);note('邀请已复制，有效期五分钟')}catch{$('invite').select();note('请复制所选邀请')}})
+$('join').onclick=handle(async()=>{await action('join',{Card:$('card').value.trim(),Introduce:$('intro').checked});$('card').value=''});
+$('approve').onclick=handle(async()=>{await action('approve',{ID:state.Pending.ID,Allow:$('allowJobs').checked});pairOpen=false;render()});$('cancel').onclick=handle(()=>action('cancel'));
+$('remove').onclick=handle(async()=>{if(confirm('移除设备后，将停止与它收发文件。')){await action('remove',{ID:selected});selected='';render()}});
+$('quit').onclick=handle(async()=>{if(confirm('退出后，待发文件会在下次启动时继续传输。')){await act('quit');stopped=true;document.querySelector('main').textContent='应用已退出，可以关闭本页。'}});
+$('inTab').onclick=()=>{tab='in';render()};$('outTab').onclick=()=>{tab='out';render()};
+async function send(files){if(!selected)return;const to=selected;tab='out';for(const f of files){if(f.size>256*1024*1024)throw Error('文件超过 256 MiB：'+f.name);note('正在保存到发件箱：'+f.name);await api('/send?to='+to+'&name='+encodeURIComponent(f.name),{method:'POST',body:f});note('已加入发件箱：'+f.name);await refresh()}}
+$('choose').onclick=()=>$('picker').click();$('picker').onchange=handle(async e=>{const files=[...e.target.files];e.target.value='';await send(files)});
+const drop=$('drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');drop.ondrop=handle(async e=>{e.preventDefault();drop.classList.remove('over');await send([...e.dataTransfer.files])});
+handle(refresh)();setInterval(handle(refresh),1500);
+</script></body></html>

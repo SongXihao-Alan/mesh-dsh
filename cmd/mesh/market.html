@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/brand.png" />
+    <title>算力市场 · Mesh DSH</title>
+    <link rel="stylesheet" href="/market.css" />
+    <script src="/market.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/" class="brand"><img src="/brand.png" alt="" />Mesh DSH</a>
+      <nav aria-label="工作区">
+        <a href="/">个人工作台</a
+        ><button id="network" class="pill">
+          <i></i><span id="ncount">正在发现</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <header class="hero">
+        <div class="hero-copy">
+          <h1>视频需求广场<span aria-hidden="true">.</span></h1>
+          <p>用闲置电脑做一段 AI 短片。公测期间，发单和接单均免费。</p>
+          <div class="actions hero-buttons">
+            <button id="publish" class="primary">＋ 发布需求</button
+            ><button id="offer">提供算力</button>
+          </div>
+        </div>
+        <img src="/plaza-art.webp" class="art" alt="" aria-hidden="true" />
+      </header>
+      <section aria-label="订单">
+        <div class="tools">
+          <div id="tabs" class="tabs" aria-label="订单范围">
+            <button data-tab="open" aria-pressed="true">可接订单</button
+            ><button data-tab="mine">我发布的</button
+            ><button data-tab="work">我承接的</button>
+          </div>
+          <button id="settings" class="quiet">运行设置</button>
+        </div>
+        <div class="filters">
+          <a href="https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site" target="_blank" rel="noreferrer">公开网页广场</a>
+          <span id="count"></span>
+        </div>
+        <div id="list" aria-label="需求列表"></div>
+      </section>
+    </main>
+    <dialog id="compose">
+      <form id="orderform">
+        <header>
+          <h2>发布需求</h2>
+          <button type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p>内置万相 · 832 × 480 · 约 2 秒 · 免费试用</p>
+        <label>谁可以接单<select id="audience"><option value="public">任何试用设备</option><option value="trusted">仅我选择的可信设备</option></select></label>
+        <fieldset id="trustedbox" hidden><legend>可处理及接续本单的已配对设备</legend><div id="trustedlist"></div><small>执行电脑需要读取提示词。请选择你信任的机主。</small></fieldset>
+        <label><span id="titlelabel">公开标题</span><input id="title" required maxlength="60" placeholder="例如，湖上帆船预演"></label>
+        <small id="sharehint">标题会出现在公开网页和桌面广场，请避开保密信息。</small>
+        <label>私密提示词与验收要求<textarea id="brief" rows="4" required placeholder="描述主体、动作和画面。只有取得本单执行权的设备可读。"></textarea></label>
+        <footer>
+          <button type="submit" class="primary">发布到广场</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="connect">
+      <header>
+        <h2>市场连接</h2>
+        <button data-close aria-label="关闭">×</button>
+      </header>
+      <p id="nethelp"></p>
+      <div id="peers"></div>
+      <details>
+        <summary>兼容旧版连接</summary>
+        <label>已有连接码<input id="contact" autocomplete="off" /></label>
+        <div class="actions">
+          <button id="join">连接</button
+          ><button id="share">复制我的连接码</button>
+        </div>
+        <label id="cardlabel" hidden
+          >本机连接码<textarea id="mycard" rows="3" readonly></textarea>
+        </label>
+      </details>
+      <footer class="actions">
+        <button id="online" class="primary">重新上线</button
+        ><button type="button" id="offline" class="quiet">退出公开广场</button>
+      </footer>
+    </dialog>
+    <dialog id="supply">
+      <form id="supplyform">
+        <header>
+          <h2>提供闲置算力</h2>
+          <button type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p>
+          在选定时段内，这台电脑会自动接单，一次执行一项。视频有已保存进度时优先接续。
+        </p>
+        <input type="hidden" name="type" value="video" />
+        <label
+          >可用时长<select id="offerhours">
+            <option value="1">1 小时</option>
+            <option value="2" selected>2 小时</option>
+            <option value="4">4 小时</option>
+            <option value="8">8 小时</option>
+            <option value="12">12 小时</option>
+            <option value="24">24 小时</option>
+          </select></label
+        >
+        <fieldset>
+          <label
+            ><input type="checkbox" id="idleonly" checked />
+            只在电脑闲置时运行</label
+          ><small
+            >键鼠闲置满 5
+            分钟才接单。回来使用时，视频保存进度并交还。</small
+          >
+        </fieldset>
+        <p id="supplystate"></p>
+        <div class="actions">
+          <button type="submit" class="primary">开启自动接单</button
+          ><button type="button" id="endoffer" hidden>停止接新单</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="prefs">
+      <form id="runnerform">
+        <header>
+          <h2>本机运行设置</h2>
+          <button type="button" data-close aria-label="关闭">×</button>
+        </header>
+        <p>内置万相运行器使用 Apple 芯片 Mac 上预装的模型。</p>
+        <button type="button" id="preparevideo">下载并配置万相环境</button>
+        <p class="meta">
+          首次下载模型约 18 GB，请预留 45 GB
+          磁盘空间用于下载和转换。已有环境可直接填写下方路径。
+        </p>
+        <p id="setupstatus" role="status"></p>
+        <label
+          >Python 可执行文件<input id="python" placeholder="完整路径" /></label
+        ><label
+          >万相权重目录<input
+            id="weights"
+            placeholder="包含模型权重的目录" /></label
+        ><label
+          >MLX 源码目录<input id="source" placeholder="包含 wan 子目录的路径"
+        /></label>
+        <footer><button type="submit" class="primary">保存设置</button></footer>
+      </form>
+    </dialog>
+    <dialog id="detail">
+      <header>
+        <h2 id="dtitle">需求详情</h2>
+        <button data-close aria-label="关闭">×</button>
+      </header>
+      <div id="dbody"></div>
+      <video id="preview" controls playsinline hidden></video>
+      <div id="dactions" class="actions"></div>
+      <input id="deliverfile" type="file" hidden />
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

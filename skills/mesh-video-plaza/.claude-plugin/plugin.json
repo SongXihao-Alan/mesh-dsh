@@ -1,0 +1,7 @@
+{
+  "name": "mesh-video-plaza",
+  "version": "0.1.0",
+  "description": "Read public Mesh DSH video job titles and statuses.",
+  "license": "Apache-2.0",
+  "skills": ["./"]
+}

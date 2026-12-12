@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="浏览免费的 AI 视频需求，使用 Mesh DSH 客户端发单、接单、接续生成和验收。">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f7f4">
+  <title>AI 视频需求广场 · Mesh DSH</title>
+  <link rel="canonical" href="https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mesh DSH">
+  <meta property="og:title" content="Mesh DSH · AI 视频需求广场">
+  <meta property="og:description" content="用闲置电脑接单做 AI 视频。中途收回电脑，另一台可以接着生成。">
+  <meta property="og:url" content="https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mesh DSH","alternateName":"Mesh DSH AI 视频需求广场","url":"https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/"}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: #f8f7f4;
+      --surface: #fff;
+      --ink: #20221f;
+      --muted: #62645e;
+      --line: #deded6;
+      --accent: #a34129;
+      --tint: #f5ebe5;
+      --green: #476950;
+      --green-bg: #e9f0e8;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--page);
+      color: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    html { scroll-behavior: smooth; }
+    [hidden] { display: none !important; }
+    a { color: inherit; text-underline-offset: .22em; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a, button, summary { touch-action: manipulation; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1152px, calc(100% - clamp(36px, 8vw, 112px))); margin-inline: auto; }
+    .skip { position: absolute; transform: translateY(-160%); z-index: 2; padding: .6rem 1rem; background: var(--surface); }
+    .skip:focus { transform: none; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 700 1.3rem/1 -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: -.055em; white-space: nowrap; }
+    .brand-icon { position: relative; display: inline-block; width: 26px; height: 24px; }
+    .brand-icon::before, .brand-icon::after { content: ""; position: absolute; width: 14px; height: 18px; border: 2px solid var(--ink); border-radius: 4px; transform: skewY(-12deg); }
+    .brand-icon::before { top: 3px; left: 1px; }
+    .brand-icon::after { top: 0; right: 1px; border-color: var(--accent); background: var(--page); }
+    nav { display: flex; gap: clamp(1rem, 3vw, 2.4rem); align-items: center; }
+    nav a { text-decoration: none; font-size: .875rem; font-weight: 580; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: clamp(30px, 5vw, 70px) 0; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: clamp(24px, 5vw, 84px); }
+    h1,h2,h3,p,figure { margin: 0; }
+    h1 { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; font-size: clamp(3.1rem, 6.5vw, 5.7rem); line-height: 1.04; font-weight: 600; letter-spacing: -.055em; }
+    h1 span { display: block; }
+    h1 i { color: var(--accent); font: normal .92em/0 Georgia, serif; }
+    .lede { margin: 1.3rem 0 1.7rem; line-height: 1.8; max-width: 27em; color: var(--muted); }
+    .actions { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; }
+    .share-links { display: flex; gap: .4rem 1.1rem; flex-wrap: wrap; margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.2rem; border-radius: .65rem; border: 1px solid var(--line); text-decoration: none; background: var(--surface); font-weight: 620; transition: background .18s, transform .18s; }
+    .button:hover { transform: translateY(-1px); background: var(--tint); }
+    .button.primary { background: var(--ink); color: var(--page); border-color: var(--ink); }
+    .button.primary:hover { background: var(--accent); border-color: var(--accent); color: white; }
+    .sample { align-self: center; min-width: 0; }
+    .screen { background: #262e2e; overflow: hidden; border-radius: 14px; box-shadow: 0 10px 26px #16212513; }
+    .sample video { width: 100%; display: block; aspect-ratio: 832 / 480; object-fit: contain; background: #263434; }
+    figcaption { display: flex; align-items: baseline; gap: .5rem 1rem; justify-content: space-between; padding-top: .6rem; color: var(--muted); font-size: .875rem; }
+    .format, .hash, .time { font-variant-numeric: tabular-nums; }
+    section { scroll-margin-block: 1.5rem; }
+    .orders, .get { border-top: 1px solid var(--line); padding: clamp(26px, 4vw, 45px) 0; }
+    .head, .feed-status { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: space-between; }
+    h2 { font-size: clamp(1.65rem, 2.8vw, 2.35rem); font-weight: 640; line-height: 1.28; letter-spacing: -.055em; }
+    .refresh { font-size: .875rem; padding: .4rem .85rem; border-radius: .5rem; background: transparent; border: 1px solid var(--line); }
+    .refresh:hover { background: var(--surface); }
+    button:disabled { color: var(--muted); cursor: wait; }
+    .sub { color: var(--muted); margin: .65rem 0 1.25rem; }
+    .filters { display: inline-flex; gap: .15rem; border-radius: .65rem; padding: .18rem; border: 1px solid var(--line); max-width: 100%; }
+    .filters button { border: none; border-radius: .45rem; background: transparent; padding: .32rem .8rem; font-size: .875rem; white-space: nowrap; }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+    .feed-status { margin-bottom: .75rem; }
+    .sync { font-size: .875rem; color: var(--muted); }
+    .board { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+    .empty { display: grid; place-content: center; text-align: center; min-height: 150px; padding: 1.3rem; }
+    .empty strong { font-size: 1.04rem; font-weight: 600; }
+    .empty p { font-size: .875rem; color: var(--muted); margin-top: .25rem; }
+    .row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .8rem; padding: 1rem 1.3rem; }
+    .row + .row { border-top: 1px solid var(--line); }
+    .row h3 { overflow-wrap: anywhere; font-size: 1.05rem; font-weight: 620; }
+    .row small, .get small { color: var(--muted); font-size: .875rem; }
+    .state { font-size: .875rem; line-height: 1.4; color: var(--muted); border: 1px solid var(--line); border-radius: 1rem; padding: .24rem .7rem; white-space: nowrap; }
+    .state.open { color: var(--green); background: var(--green-bg); border-color: transparent; }
+    .get { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(20px, 5vw, 75px); }
+    .get p { max-width: 30em; }
+    .release { padding: .7rem 0 1rem; border-bottom: 1px solid var(--line); }
+    .release:first-child { padding-top: 0; }
+    .release-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .release strong, .release small { display: block; }
+    .release details { margin-top: .4rem; }
+    .release summary, .release .hash { font-size: .8rem; color: var(--muted); }
+    summary { cursor: pointer; }
+    .hash { display: block; overflow-wrap: anywhere; }
+    .get-note { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
+    footer { margin: .4rem 0 1.8rem; color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+    @media (max-width: 720px) {
+      .top .wrap { min-height: 57px; }
+      .hero, .get { grid-template-columns: 1fr; }
+      .hero { gap: 1.65rem; }
+      h1 span { display: inline; }
+      h1 { font-size: clamp(2.45rem, 7.2vw, 3.7rem); }
+      .lede { margin: .7rem 0 1rem; }
+      .get { gap: 0; }
+      .sub { font-size: .95rem; }
+      .filters button { padding-inline: .65rem; }
+      figcaption { flex-wrap: wrap; }
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --page: #1c1e1b; --surface: #252824; --ink: #f3f2eb; --muted: #b9bcb0; --line: #41443b; --accent: #ed9b79; --tint: #37302b; --green: #b9d8b8; --green-bg: #314032; }
+      .button.primary:hover { color: #1e201b; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a href="#orders" class="skip">跳到公开需求</a>
+  <header class="top">
+    <div class="wrap">
+      <a href="#top" aria-label="Mesh DSH 首页" class="brand"><span class="brand-icon" aria-hidden="true"></span>Mesh DSH</a>
+      <nav aria-label="站内导航"><a href="#orders">公开需求</a><a href="#download">客户端下载</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <h1><span>AI 视频</span><span>需求广场<i aria-hidden="true">.</i></span></h1>
+        <p class="lede">用自己的电脑发布短片需求，或用闲置算力接单。免费试用，无需交换连接码。</p>
+        <div class="actions"><a class="button primary" href="meshdsh://video/publish">在客户端发单</a><a class="button" href="#download">下载客户端</a></div>
+        <p class="share-links"><span>短网址 <a href="https://is.gd/meshvideo" rel="external">is.gd/meshvideo</a></span><a href="/share.png" download="Mesh-DSH-官网二维码.png">保存官网二维码</a></p>
+      </div>
+      <figure class="sample">
+        <div class="screen"><video controls muted playsinline preload="metadata" aria-label="湖上帆船，换机续作测试生成的无声样片" src="/sample.mp4#t=0.01">此浏览器无法播放 MP4。<a href="/sample.mp4">下载样片</a></video></div>
+        <figcaption><span>《湖上帆船》 · 续作测试样片</span><span class="format">832 × 480 · 33 帧</span></figcaption>
+      </figure>
+    </div>
+    <section id="orders" class="orders" aria-labelledby="orders-heading">
+      <div class="head"><h2 id="orders-heading">公开需求</h2><button id="refresh" class="refresh" type="button">刷新</button></div>
+      <p class="sub">这里仅展示公开标题与进度。完整提示词在接单后交给执行设备，保密订单仅向获准设备开放。</p>
+      <div class="feed-status">
+        <div class="filters" role="group" aria-label="按状态筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="open" aria-pressed="false">待接单</button>
+          <button type="button" data-filter="running" aria-pressed="false">制作中</button>
+          <button type="button" data-filter="review" aria-pressed="false">待验收</button>
+        </div>
+        <span id="sync" class="sync" role="status"></span>
+      </div>
+      <div class="board" id="board"><div class="empty"><p>正在读取公开需求…</p></div></div>
+      <noscript><p>请启用 JavaScript 读取实时需求和当前安装包。</p></noscript>
+    </section>
+    <section id="download" class="get" aria-labelledby="download-heading">
+      <div>
+        <h2 id="download-heading">下载客户端</h2>
+        <p class="sub">安装后打开「算力市场」，选择「发布需求」或「可接订单」。成片交付后，由发布人在客户端验收。</p>
+      </div>
+      <div>
+        <p>当前 macOS 安装包尚未获 Apple 公证，Windows 安装程序尚未有发行者签名。受管理的电脑可能无法安装。</p>
+        <div id="releases"><p>正在读取安装包…</p></div>
+        <p class="get-note">内置视频模型需要 Apple 芯片 Mac。要提前收回电脑，可在运行详情选择「收回本机算力」，等待进度交回。下一台符合订单要求的电脑就能继续生成。</p>
+      </div>
+    </section>
+    <footer>Mesh DSH · AI 视频免费试用
+      <span id="community" hidden> · <a id="source-code" href="/source.zip" hidden>完整源码（Apache-2.0）</a> <a id="agent-skill" href="/skill.zip" hidden>公开订单查询技能</a></span>
+    </footer>
+  </main>
+  <script>
+    'use strict';
+    const byId = id => document.getElementById(id);
+    const states = new Map([['open', '待接单'], ['running', '制作中'], ['review', '待验收']]);
+    const filters = [...document.querySelectorAll('[data-filter]')];
+    const timeFormat = new Intl.DateTimeFormat('zh-CN', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
+    let latest = null;
+    let filter = 'all';
+    let pending = false;
+
+    function make(tag, text, className) {
+      const el = document.createElement(tag);
+      if (text != null) el.textContent = text;
+      if (className) el.className = className;
+      return el;
+    }
+    function empty(title, detail) {
+      const node = make('div', null, 'empty');
+      node.append(make('strong', title), make('p', detail));
+      return node;
+    }
+    function renderBoard() {
+      if (latest === null) return;
+      const rows = latest.orders.filter(o => o && typeof o.title === 'string' && states.has(o.status) && (filter === 'all' || filter === o.status));
+      if (!rows.length) {
+        const title = filter === 'all' ? '暂时没有公开需求' : '暂时没有' + states.get(filter) + '的需求';
+        const help = filter === 'all' ? '可以在客户端发布第一笔公开视频需求。' : '可以切换到其他状态浏览。';
+        byId('board').replaceChildren(empty(title, help));
+        return;
+      }
+      const items = rows.map(o => {
+        const row = make('article', null, 'row');
+        const subject = make('div');
+        subject.append(make('h3', o.title));
+        const dt = new Date(Number(o.seen) * 1000);
+        if (o.seen > 0 && Number.isFinite(dt.getTime())) {
+          const time = make('time', timeFormat.format(dt), 'time');
+          time.dateTime = dt.toISOString();
+          const meta = make('small', '最近同步　');
+          meta.append(time);
+          subject.append(meta);
+        }
+        row.append(subject, make('span', states.get(o.status), 'state ' + o.status));
+        if (o.status==='open' && /^[a-f0-9]{32}$/.test(o.id) && /^[a-f0-9]{64}$/.test(o.owner)){
+          const open=make('a','在客户端接单','button');
+          open.href='meshdsh://video/order?id='+o.id+'&publisher='+o.owner;
+          row.append(open);
+        }
+        return row;
+      });
+      byId('board').replaceChildren(...items);
+    }
+    function renderDownloads(entries) {
+      const list = [];
+      for (const item of entries) {
+        if (!item || typeof item.name !== 'string' || typeof item.url !== 'string' || !/^[a-f0-9]{64}$/i.test(item.sha256)) continue;
+        let url;
+        try { url = new URL(item.url, location.href); } catch { continue; }
+        if (url.origin !== location.origin || !['https:', 'http:'].includes(url.protocol) || url.username || url.password) continue;
+        const mac = /mac|darwin/i.test(item.name + ' ' + item.platform);
+        const win = /windows|win32|win64/i.test(item.name + ' ' + item.platform);
+        const name = mac ? 'macOS · Apple 芯片' : win ? 'Windows · x64' : item.name;
+        const row = make('div', null, 'release');
+        const top = make('div', null, 'release-top');
+        const info = make('div');
+        info.append(make('strong', name));
+        if (mac || win) info.append(make('small', mac ? '发单、接单生成与验收' : '发布需求、查看进度与验收'));
+        const link = make('a', '下载安装包', 'button');
+        link.href = url.href;
+        link.download = item.name;
+        link.setAttribute('aria-label', '下载 ' + name + ' 安装包');
+        top.append(info, link);
+        const detail = make('details');
+        detail.append(make('summary', '查看 SHA-256 校验值'), make('code', item.sha256, 'hash'));
+        row.append(top, detail);
+        list.push(row);
+      }
+      byId('releases').replaceChildren(...(list.length ? list : [make('p', '安装包尚未开放下载，请稍后刷新。')]));
+    }
+    async function refresh() {
+      if (pending) return;
+      pending = true;
+      byId('refresh').disabled = true;
+      byId('board').setAttribute('aria-busy','true');
+      try {
+        const res = await fetch('/api/orders', {cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(15000)});
+        if (!res.ok) throw Error();
+        const data = await res.json();
+        if (!Array.isArray(data.orders) || !Array.isArray(data.downloads)) throw Error();
+        latest = data;
+        renderBoard();
+        renderDownloads(data.downloads);
+        const resources = new Set((data.resources || []).map(item => item.platform));
+        byId('source-code').hidden = !resources.has('source');
+        byId('agent-skill').hidden = !resources.has('skill');
+        byId('community').hidden = byId('source-code').hidden && byId('agent-skill').hidden;
+        byId('sync').textContent = '已刷新 · ' + new Date().toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit', hour12:false});
+      } catch {
+        byId('sync').textContent = latest ? '更新失败，正在显示上次读取的需求' : '暂时无法连接广场';
+        if (latest === null) {
+          byId('board').replaceChildren(empty('未能加载需求', '请稍后点击刷新重试。'));
+          byId('releases').replaceChildren(make('p', '未能读取官方安装包。'));
+        }
+      } finally {
+        pending = false;
+        byId('refresh').disabled = false;
+        byId('board').setAttribute('aria-busy','false');
+      }
+    }
+    for (const button of filters) button.addEventListener('click', () => {
+      filter = button.dataset.filter;
+      filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+      renderBoard();
+    });
+    byId('refresh').addEventListener('click', refresh);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    setInterval(() => { if (!document.hidden) refresh(); }, 45000);
+    refresh();
+  </script>
+</body>
+</html>

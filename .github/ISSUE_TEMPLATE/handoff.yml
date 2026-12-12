@@ -1,0 +1,25 @@
+name: Report a video handoff
+description: Share a successful handoff or help reproduce a failure.
+title: "[Handoff] "
+body:
+  - type: input
+    id: release
+    attributes:
+      label: Mesh DSH version
+      placeholder: "0.6.2"
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Devices and network
+      description: List chip models, OS versions, and whether this used the same Mac, two Macs on one network, or two networks. You can omit locations and addresses.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened?
+      description: Include the last saved step, the first step on the receiving worker, elapsed time, and whether a playable MP4 arrived. Use a public test prompt if you want to include one. Keep keys, private prompts and personal logs out of the report.
+    validations:
+      required: true

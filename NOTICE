@@ -1,0 +1,8 @@
+Mesh DSH
+Copyright 2026 Mesh DSH contributors
+
+Original Mesh DSH source is distributed under the Apache License, Version 2.0.
+Third-party programs, libraries, model weights and their notices retain their
+respective licenses. The desktop packaging script collects the notices shipped
+with the DSH runtime and the Go software it embeds. Wan weights and MLX example
+code are fetched separately during video setup.

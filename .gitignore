@@ -1,0 +1,8 @@
+/.DS_Store
+**/.DS_Store
+__pycache__/
+*.pyc
+/release/
+/plaza/dist/
+/plaza/.openai/hosting.json
+/plaza/community.json

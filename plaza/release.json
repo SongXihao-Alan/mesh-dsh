@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Mesh-DSH-macOS-arm64.pkg",
+    "platform": "macOS",
+    "parts": [
+      {
+        "size": 4194304,
+        "hash": "d66aeb4bb296d681dd65ff12dc0434d3beaef10911e86febb5909286cfa01d5e"
+      },
+      {
+        "size": 4194304,
+        "hash": "7aa2e692a76b6dd95b7951e633ef2f966945a25d5772dcbb819ebf71d242ff50"
+      },
+      {
+        "size": 4194304,
+        "hash": "8088406acaa9abe964b9e245cf6ef6ea21e60b76ec4633c93b834348389c4928"
+      },
+      {
+        "size": 4194304,
+        "hash": "5979a116bf49feb4fb1c15cd7637b55205d069698637b13e9ca5bc2f9d8ed0c9"
+      },
+      {
+        "size": 4194304,
+        "hash": "e92c94a1ca1decc30ee7686cc23d11b51f7c44a152b2e20d026fb555ba13b406"
+      },
+      {
+        "size": 4194304,
+        "hash": "5bea33de5178c117caeedc7f7d09f7f3f29e7176b2d49ed26392fc0cc6d59c56"
+      },
+      {
+        "size": 4194304,
+        "hash": "628a4d0fae24da66bf6caa720a4ce2f06d6d8361a67e9a73102a30861a6affe9"
+      },
+      {
+        "size": 4194304,
+        "hash": "c0477bbe03a61471de0aa1b6dc8880b3ca58e11885f3451e02ca3d8acaa0db56"
+      },
+      {
+        "size": 4194304,
+        "hash": "8662663df6849aa4f3ef5f39dfa0fcda8292e955972611228c88fd7e783f1fe4"
+      },
+      {
+        "size": 4194304,
+        "hash": "3713dc272e1b975a5bd94ca1793b5befd39c9587b19b95800bc32227a7d74372"
+      },
+      {
+        "size": 4194304,
+        "hash": "01741dd94c93a42e69fa2247038a8c7589553ce9d01d8bf9f0092e8b217f20ca"
+      },
+      {
+        "size": 4194304,
+        "hash": "a242c6dafdd1502712b9f9b7d4ca3ec6334f5b2caab5d4fec1fc1fb12ce4244e"
+      },
+      {
+        "size": 4194304,
+        "hash": "82f2e73344e55b24a0a45b83b6b26e0365d909e0232f9c35c12ba30cd6895e3c"
+      },
+      {
+        "size": 4194304,
+        "hash": "3015c5d2e65a18d91ddc94ba593291c983174cd092b0f3ebfb87e4102b43a03a"
+      },
+      {
+        "size": 4194304,
+        "hash": "1118a0cc0c739e477dbe42fa2297e6812951d5d575c18a7c355caed1c979a946"
+      },
+      {
+        "size": 4194304,
+        "hash": "44ba9128dde781fd72e596373f8b2cbd3e008ecb33c7f6c098ef35689d754bba"
+      },
+      {
+        "size": 4194304,
+        "hash": "ac2939984093333bb8c7f664ba71d4d77e2d3623b02161cc2c661a79b15858c2"
+      },
+      {
+        "size": 4194304,
+        "hash": "9fcd2a45e5c7f59b305ea1bec7e65347bdcf9e74edaf727544e9ad83a8b07b41"
+      },
+      {
+        "size": 4194304,
+        "hash": "45ed97f16b917a8cce73be35c20a25681721876b1a15141bf6229c9b9997380b"
+      },
+      {
+        "size": 4194304,
+        "hash": "7c1ddb8c4f8ed07af77c67382f440e02b253da675f29b1c1f18c8056dfb33770"
+      },
+      {
+        "size": 4194304,
+        "hash": "26e7f41f32e3720c9088b9ebdcdd8777f90d8cc7c18be11b5509652586188078"
+      },
+      {
+        "size": 4194304,
+        "hash": "41233d5ea8360e4d316c9d5e6dcc65d2094f72862840061518156b066c909017"
+      },
+      {
+        "size": 4194304,
+        "hash": "1d8b1ad62efdedf7902634bb43a57a68aa9d8a39261e929a8d8afcf0d604e1b6"
+      },
+      {
+        "size": 4194304,
+        "hash": "7b6e88552165feb3c282f099a6ff3f13e2427ddbb71075eb59f5a2574159d215"
+      },
+      {
+        "size": 1920573,
+        "hash": "7c8c9f5ee06261228628bece44dbc0ab68275d1c08569d1aafe6d3c8cf6ffc15"
+      }
+    ],
+    "size": 102583869,
+    "sha256": "f1c7928c47cd7c066ed3ee2e638a7f43c59c6c381f8b476efecde669769550ec"
+  },
+  {
+    "name": "Mesh-DSH-Windows-x64-Setup.exe",
+    "platform": "Windows",
+    "parts": [
+      {
+        "size": 4194304,
+        "hash": "41062c68f659a1cfd8e73fad400955135cf12dc9951e7dc5e7b95118e4e455a1"
+      },
+      {
+        "size": 4194304,
+        "hash": "84c0405107c8a19a061c0e8172821c8ffccccaf75d64ca29a5e5c1995794f57d"
+      },
+      {
+        "size": 4194304,
+        "hash": "babfe5dbcec5c2309ef3f3560117dcffd6dd228ea3f55e9d1efa945bdb514454"
+      },
+      {
+        "size": 4194304,
+        "hash": "10339a36991e23237fef1be9580cc992897794721a45b8f3dddd5f188405a5b2"
+      },
+      {
+        "size": 4194304,
+        "hash": "e6820aa4a3cc4fe26f392c71ce4fad1470ab927bf00ac88387f75ba25078c469"
+      },
+      {
+        "size": 4194304,
+        "hash": "564d83b989477f94354cdb4a6400e3a201231d88e9e17242015dfadb912f9976"
+      },
+      {
+        "size": 4194304,
+        "hash": "9a2d9190caeba0948f54e5bd216333cd592371a7c5a8e9158024c82db727c83c"
+      },
+      {
+        "size": 4194304,
+        "hash": "20caa24794fcdb1aa652bdb3158d12cef8da339352d6d86e84219756b513bc90"
+      },
+      {
+        "size": 4194304,
+        "hash": "06c99e4e80384298dd1c55619087820d2e52b2c3fca266b7a5c4737db99894bf"
+      },
+      {
+        "size": 4194304,
+        "hash": "a6ff9f4677a42e1ac049cdf6f1aa082738ab892d52427cad175df7cc1c8fed02"
+      },
+      {
+        "size": 4194304,
+        "hash": "6e0833cb5bcfe74c855023cabe870914f77155a7460726749f09680d6f8d5c8a"
+      },
+      {
+        "size": 4194304,
+        "hash": "e29b144f1ede88f552fb0d225b269520a2456859f31ae1274ae4e42d36d8fee0"
+      },
+      {
+        "size": 4194304,
+        "hash": "b7a7aafa0eef6d29e97e482db6e3f45e7f857ed0d10b1f42995998cf26e470b3"
+      },
+      {
+        "size": 4194304,
+        "hash": "ff2b3071425673912e45b85c3c21b254e104ec56c35b7043a8e2f910b7aaea46"
+      },
+      {
+        "size": 4194304,
+        "hash": "54538476c5b03ed1069ce4a8c56cd79cd039563069085ee804d77f2464282ff2"
+      },
+      {
+        "size": 4194304,
+        "hash": "c46c06c097d5ab4f8a6a169e035c0a526b00335181f975a5b48d1ad482667f0b"
+      },
+      {
+        "size": 4194304,
+        "hash": "20634c68157d2158e326be3ea966ebfaff43560befd7c1aa714b53787c52d644"
+      },
+      {
+        "size": 4194304,
+        "hash": "1eba12f078e5cadf98df719fdf8e7580cfd883dd3d615bfb14d819debd323806"
+      },
+      {
+        "size": 4194304,
+        "hash": "e4a384c2ec8d09fc80e63c290214f205d7ad571e6775728f511961776272f3af"
+      },
+      {
+        "size": 4194304,
+        "hash": "3a358f492fd479fe229bfe277584d67dc07dcab64e65db6916b15a19aebde151"
+      },
+      {
+        "size": 4194304,
+        "hash": "d65b5c5d16c755afa3fd987a884cd6449c93be51601b9b27df3c286ab8973585"
+      },
+      {
+        "size": 4194304,
+        "hash": "a5e58e6b6da1ae3d385ebabb783d41893ee582565ad21e0ed01ebd5b6c27878d"
+      },
+      {
+        "size": 4194304,
+        "hash": "6746ed44952106758a761134d3df89f3b59a8da6df77e740918080331eab1443"
+      },
+      {
+        "size": 4194304,
+        "hash": "8654dd39d24389f5c9d55236e65a81dba1dcdd6c8ae7a2f6807ea44bc7655143"
+      },
+      {
+        "size": 684899,
+        "hash": "73ac13b5af0f83d12bdd5c43f8c24e5b592a58301d2981807ccf8510d977ddad"
+      }
+    ],
+    "size": 101348195,
+    "sha256": "10e2485e810e83f4408c4d323a24e38f8b5cbd6176e99b60635d43ec717c434c"
+  },
+  {
+    "name": "sample.mp4",
+    "platform": "sample",
+    "parts": [
+      {
+        "size": 364873,
+        "hash": "0ac963e958e4c0ea4d32dd0626ec50cd743660d936f66ed025c469dbdb45aab5"
+      }
+    ],
+    "size": 364873,
+    "sha256": "0ac963e958e4c0ea4d32dd0626ec50cd743660d936f66ed025c469dbdb45aab5"
+  }
+]
