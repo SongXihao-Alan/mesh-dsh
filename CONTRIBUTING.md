@@ -36,7 +36,9 @@ codex plugin marketplace add SongXihao-Alan/mesh-dsh
 codex plugin add mesh-video-plaza@mesh-dsh-tools
 ```
 
-**DeepSeek Harness and Hermes.** Both read the same [public SKILL.md](https://raw.githubusercontent.com/SongXihao-Alan/mesh-dsh/main/skills/mesh-video-plaza/SKILL.md). Download it into the project-specific directory for DSH, or the skills directory of the Hermes profile you want to use. On macOS or Linux, set one destination and run the two download commands.
+**DeepSeek Harness plugin.** In Harness, open Plugins → Add plugin and enter `github:SongXihao-Alan/mesh-dsh`. Install, enable and restart the web profile, then ask “Which public video jobs are open on Mesh DSH?” The `mesh_video_jobs` tool makes one read-only request to the public job directory and returns up to 25 matching titles and statuses, along with the total. It requires no Mesh account or API key. Use the desktop client to publish, claim, hand off and accept orders.
+
+**Standalone skill for DeepSeek Harness and Hermes.** Both read the same [public SKILL.md](https://raw.githubusercontent.com/SongXihao-Alan/mesh-dsh/main/skills/mesh-video-plaza/SKILL.md). Download it into the project-specific directory for DSH, or the skills directory of the Hermes profile you want to use. On macOS or Linux, set one destination and run the two download commands.
 
 ```sh
 dest=".dsh/skills/mesh-video-plaza"                   # DeepSeek Harness, in your project

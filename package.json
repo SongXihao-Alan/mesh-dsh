@@ -1,0 +1,16 @@
+{
+  "name": "dsh-mesh-video-plaza",
+  "version": "0.1.0",
+  "description": "Find public AI video jobs on Mesh DSH from DeepSeek Harness.",
+  "author": "SongXihao-Alan",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/SongXihao-Alan/mesh-dsh",
+  "repository": "github:SongXihao-Alan/mesh-dsh",
+  "keywords": ["dsh-plugin", "deepseek-harness", "video", "mesh-dsh"],
+  "main": "./skills/dsh/video-plaza.mjs",
+  "files": ["skills/dsh/video-plaza.mjs", "skills/dsh/cordis.patch.yml", "NOTICE"],
+  "engines": { "dsh": ">=0.2.2-rc.2 <0.3.0" },
+  "peerDependencies": { "@deepseek-ai/dsh-tools": "*" },
+  "peerDependenciesMeta": { "@deepseek-ai/dsh-tools": { "optional": true } },
+  "dsh": { "bundle": { "patch": "./skills/dsh/cordis.patch.yml" } }
+}
