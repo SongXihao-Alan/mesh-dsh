@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "title": { "en": "Mesh DSH", "zh": "Mesh DSH" },
+  "plugins": [{
+    "name": "dsh-mesh-video-plaza",
+    "title": { "en": "Mesh DSH Video Plaza", "zh": "Mesh DSH 视频需求广场" },
+    "description": { "en": "Find public AI video jobs by status.", "zh": "在 Harness 对话里按状态查找公开的 AI 视频订单。" },
+    "author": "SongXihao-Alan",
+    "keywords": ["mesh", "video", "视频", "订单"],
+    "icon": "../assets/mesh.png",
+    "homepage": "https://github.com/SongXihao-Alan/mesh-dsh",
+    "repository": { "url": "https://github.com/SongXihao-Alan/mesh-dsh" },
+    "versions": [{
+      "version": "0.1.0",
+      "publishTimestamp": 1797086046,
+      "engines": { "dsh": ">=0.2.2-rc.2 <0.3.0" },
+      "source": {
+        "type": "git",
+        "url": "https://github.com/SongXihao-Alan/mesh-dsh",
+        "commit": "a72220ffeb2a852366f24b6f6c24892507130752"
+      }
+    }]
+  }]
+}
