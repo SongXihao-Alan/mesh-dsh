@@ -1,5 +1,7 @@
 # Mesh DSH
 
+**一个个人 Agent，多台电脑接着用。** 在一台电脑发起任务，让获准的另一台电脑读取它自己的资料，换到第三台仍能打开同一段对话。性格、长期记忆和工作偏好可以随工作区同步。[共享 Agent 独立项目与 Harness 插件](https://github.com/SongXihao-Alan/mesh-shared-agent) · [实机截图与安装步骤](docs/shared-agent/README.md)
+
 [English](README.md) · [源码文件导航](README.md#source-map) · [贡献与复测](CONTRIBUTING.md) · [Apache-2.0 许可证](LICENSE)
 
 在 Codex、Claude Code、Hermes 或 Mesh DSH 中可安装只读技能，查询广场公开订单。发单、接单和验收在桌面客户端完成。[下载技能包](https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/skill.zip) · [各平台安装方式](CONTRIBUTING.md#use-the-public-directory-from-an-agent)

@@ -20,5 +20,24 @@
         "commit": "a72220ffeb2a852366f24b6f6c24892507130752"
       }
     }]
+  }, {
+    "name": "dsh-mesh-shared-agent",
+    "title": { "en": "Mesh Shared Agent", "zh": "多地共享个人 Agent" },
+    "description": { "en": "List your shared devices, delegate a task and continue the same personal agent conversation.", "zh": "查看共享设备，交给获准电脑处理任务，换台电脑接着聊。" },
+    "author": "SongXihao-Alan",
+    "keywords": ["mesh", "personal agent", "多地", "多设备", "共享", "记忆"],
+    "icon": "../assets/mesh.png",
+    "homepage": "https://github.com/SongXihao-Alan/mesh-shared-agent",
+    "repository": { "url": "https://github.com/SongXihao-Alan/mesh-shared-agent" },
+    "versions": [{
+      "version": "0.1.0",
+      "publishTimestamp": 1797131408,
+      "engines": { "dsh": ">=0.2.2-rc.2 <0.3.0" },
+      "source": {
+        "type": "git",
+        "url": "https://github.com/SongXihao-Alan/mesh-shared-agent",
+        "commit": "104f90d2afbfde867c996a0893a4760c238b736b"
+      }
+    }]
   }]
 }

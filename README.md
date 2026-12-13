@@ -1,5 +1,13 @@
 # Mesh DSH
 
+**Use one personal AI agent across your own computers.** Start a conversation on one machine, let a trusted device read its local files, then open the same conversation elsewhere. Paired devices can share the agent’s name, personality, work preferences and long-term memory. The executing machine runs DeepSeek Harness and calls the model you chose.
+
+[Shared Agent project and Harness plugin](https://github.com/SongXihao-Alan/mesh-shared-agent) · [Get the desktop app](https://github.com/SongXihao-Alan/mesh-shared-agent/releases/tag/v0.1.0) · [Shared agent guide and screenshot (中文)](docs/shared-agent/README.md) · [简体中文](README.zh-CN.md)
+
+In the desktop acceptance run, one device requested a CSV total, a second computed **12 + 25 = 37** after receiving permission, and a third resumed the conversation after a restart. Three independent clients ran on one physical Mac. Private devices need a reachable network path for synchronization. [Multi-device test](tools/acceptance.mjs) · [Test record](docs/TEST_PLAN.md)
+
+## Public AI video plaza
+
 **Hand off an AI video job when you need your Mac back.** Mesh DSH lets someone post a text-to-video request, another person generate it on their Apple silicon Mac, and a compatible worker finish from the last saved step. The publisher can preview the result, accept it or send it back. The public trial is free.
 
 [Try the plaza](https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/) · [Download the desktop app](https://mesh-dsh-video-plaza.wiryguppy4100.chatgpt.site/#download) · [简体中文](README.zh-CN.md)
